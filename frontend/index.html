@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VisionForge — one plan for every medium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="logo-mark.png">
+<script>try{if(sessionStorage.getItem("vfIntro"))document.documentElement.classList.add("no-intro");else sessionStorage.setItem("vfIntro","1")}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+<style>
+/* logo intro: self-contained so it works even if style.css is out of date */
+#intro{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#f4efe4;animation:vfOut .7s ease 2.2s forwards}
+#intro img{width:min(320px,60vw);height:auto;animation:vfIn 1.2s cubic-bezier(.2,.7,.2,1) both,vfGlow 1.4s ease-in-out 1s infinite alternate}
+@keyframes vfIn{from{opacity:0;transform:scale(.9);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes vfGlow{to{filter:drop-shadow(0 0 20px rgba(201,162,74,.45))}}
+@keyframes vfOut{to{opacity:0;visibility:hidden}}
+.no-intro #intro{display:none}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
+</style>
+</head><body>
+
+<div id="intro" aria-hidden="true"><img src="logo-full.png" alt=""></div>
+
+<header class="top">
+  <a class="brand" href="#top"><img class="mark" src="logo-mark.png" alt="VisionForge logo"><span class="word">VISIONFORGE</span></a>
+  <nav>
+    <a class="act" href="#top"><i></i>Home</a><a href="#studio">Studio</a><a href="#plan-sec">Plan</a><a href="#report-sec">Consistency</a>
+    <span class="pill status"><i class="dot"></i><b id="sysStatus">Ready</b></span>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-vis">
+    <span class="arc a1">BEFORE</span><span class="arc a2">AFTER</span>
+    <div class="demo">
+      <div class="demo-card">
+        <div class="demo-top"><span>PLAN / 01</span><span class="ontrack"><i></i>Shared</span></div>
+        <div class="demo-body">
+          <p class="demo-kick" id="demoKick">STORY</p>
+          <p class="demo-h" id="demoH">A lone explorer finds <em>the island</em> above the mist.</p>
+          <p class="demo-p" id="demoP">Characters, setting, light and camera are decided once, then reused everywhere.</p>
+          <div class="demo-bar"><i></i></div>
+        </div>
+        <u class="cut"></u>
+        <span class="tag t1">One plan</span><span class="tag t2">Same cast</span><span class="tag t3">Same light</span><span class="tag t4">Same mood</span>
+      </div>
+    </div>
+    <div class="seg" id="seg"><button class="on" data-k="story"><i></i>/story</button><button data-k="image"><i></i>/image</button><button data-k="video"><i></i>/video</button></div>
+  </div>
+
+  <div class="hero-copy">
+    <h1>The creative plan<br>for every medium.</h1>
+    <p class="lead">Turn one idea into a story, an image and a film that actually belong together. VisionForge builds a single shared plan, generates each piece from it, and checks them against each other.</p>
+    <div class="cta"><a class="btn" href="#studio">Start creating <span class="arr">→</span></a><a class="plain" href="#how">How it works</a></div>
+    <div class="chips-row"><span>Gemini</span><span>Veo</span><span>CLIP</span><span>FastAPI</span></div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div><b>01</b><h4>Understand</h4><p>Reads your text or sketch for characters, setting, time and mood.</p></div>
+  <div><b>02</b><h4>Plan</h4><p>Writes one JSON plan that every medium must obey.</p></div>
+  <div><b>03</b><h4>Generate</h4><p>Story, image and video, each built only from the plan.</p></div>
+  <div><b>04</b><h4>Check</h4><p>Scores agreement and reprints only what drifted.</p></div>
+</section>
+
+<div class="grid" id="studio">
+  <aside class="card input">
+    <p class="kick">New project</p>
+    <h2>Start with an idea</h2>
+    <div class="tabs"><button id="tText" class="on">Text prompt</button><button id="tSketch">Upload sketch</button></div>
+
+    <div id="textBox">
+      <textarea id="prompt" maxlength="5000" placeholder="Describe your scene...">A lone explorer discovers an ancient floating island hidden above a misty jungle. Golden morning light breaks through the clouds as she takes her first step into a forgotten world.</textarea>
+      <div class="row"><div class="chips" id="examples"></div><span id="count">0/5000</span></div>
+    </div>
+    <label id="sketchBox" class="drop" hidden>
+      <input type="file" id="sketch" accept="image/*" hidden>
+      <img id="sketchPrev" hidden><span id="dropText">Click to upload a sketch (PNG/JPG, under 8 MB)</span>
+    </label>
+
+    <h3 class="lab">Visual style</h3><div class="chips pick" id="styles"></div>
+    <h3 class="lab">Mood</h3><div class="chips pick" id="moods"></div>
+    <h3 class="lab">Consistency threshold <b id="thVal">70%</b></h3>
+    <input type="range" id="threshold" min="40" max="95" value="70">
+
+    <button class="btn go" id="goBtn">Generate vision <span class="arr">→</span></button>
+    <div class="error" id="err" hidden></div>
+  </aside>
+
+  <div class="out">
+    <section class="card steps" id="steps"></section>
+    <div class="bar"><div id="bar"></div></div>
+
+    <div class="two">
+      <section class="card media"><div class="head"><h2>Image</h2><span><button class="ghost" data-re="image">Regenerate</button><a id="dlImg" class="ghost" download>Download</a></span></div>
+        <div class="frame" id="imgFrame"><p>Your image appears here</p></div></section>
+      <section class="card media"><div class="head"><h2>Video</h2><span><button class="ghost" data-re="video">Regenerate</button><a id="dlVid" class="ghost" download>Download</a></span></div>
+        <div class="frame" id="vidFrame"><p>Your video appears here (about 2 minutes)</p></div></section>
+    </div>
+
+    <section class="card"><div class="head"><h2>Story</h2><span><button class="ghost" data-re="story">Regenerate</button><button class="ghost" id="dlStory">Download</button></span></div>
+      <div id="story" class="story muted">Your story appears here.</div></section>
+
+    <section class="card" id="plan-sec"><div class="head"><h2>Creative plan</h2><span><button class="ghost" id="jsonBtn">{ } JSON</button><button class="ghost" id="dlPlan">Download</button></span></div>
+      <div id="plan" class="muted">One shared plan drives the story, image and video.</div></section>
+
+    <section class="card" id="report-sec"><div class="head"><h2>Consistency analysis</h2></div>
+      <div id="report" class="muted">Scores appear after generation.</div></section>
+  </div>
+</div>
+
+<footer><span>VISIONFORGE</span><span>Text / sketch → plan → story · image · video → check</span></footer>
+</main>
+<script src="app.js"></script>
+<script>setTimeout(function(){var i=document.getElementById("intro");if(i)i.remove()},3200)</script>
+</body></html>

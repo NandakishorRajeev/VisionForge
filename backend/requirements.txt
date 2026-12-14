@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+python-dotenv
+requests
+# Optional (CLIP similarity). The app works without these:
+# sentence-transformers
+# pillow
+# opencv-python
